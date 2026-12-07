@@ -210,7 +210,7 @@ jobs:
 
       - name: Install mise tools
         if: inputs.use_mise
-        uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
       # `kurtosis run --dry-run` needs the engine, which evaluates the package without pulling
       # images or deploying anything.
@@ -224,7 +224,7 @@ jobs:
         id: claude
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        uses: anthropics/claude-code-action@4d75e5f390ee76b2e09c1980ecc99ff3a2e088c8 # v1.0.275
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
         with:
           anthropic_api_key: ${{ secrets.claude_api_key }}
           # Read-only: the PR is opened below with the app's token.
@@ -250,7 +250,7 @@ jobs:
       - name: Get app token
         id: app-token
         if: fromJSON(steps.claude.outputs.structured_output || '{"title":""}').title != ''
-        uses: actions/create-github-app-token@v3.3.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           app-id: ${{ secrets.app_id }}
           private-key: ${{ secrets.app_private_key }}
@@ -400,7 +400,7 @@ jobs:
             exit 1
           fi
 
-      - uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
+      - uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           token: ${{ secrets.slack_bot_token }}
           method: chat.postMessage
